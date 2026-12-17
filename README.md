@@ -19,78 +19,36 @@ This project was built using:
 
 ---
 
-## 💻 Local Setup
+## Local setup
 
-### 1. Clone the repository
+The browser game runs entirely in the browser. It does not need Python, an API key, or the Flask backend.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/shopping-cart-game.git
-cd shopping-cart-game
+```sh
+git clone https://github.com/mblystad/ShoppingCartBudgetGame.git
+cd ShoppingCartBudgetGame
 ```
 
-### 2. Install dependencies
-```bash
-bash
-Kopier
-Rediger
-pip install flask flask-cors
+Open `frontend/index.html` in a browser. Alternatively, serve the folder locally:
+
+```sh
+python -m http.server --bind 127.0.0.1 --directory frontend 8000
 ```
 
+Visit http://127.0.0.1:8000/. Google Fonts is optional; the game uses a fallback font when offline.
 
-### 3. Run the backend server
-```bash
-bash
-Kopier
-Rediger
-cd backend
-python app.py
-The server runs on http://127.0.0.1:5000.
+### Optional Flask API prototype
+
+The API is separate from the browser game and does not store your progress. From the repository root, install Flask and Flask-CORS and start the API:
+
+```sh
+python -m pip install Flask Flask-Cors
+python -m flask --app backend.app run
 ```
 
-### 4. Open the frontend
-```bash
-Open frontend/index.html in your browser.
+Check it at http://127.0.0.1:5000/inventory. Use it only as a local development demo.
 
-📁 Project Structure
-css
-Kopier
-Rediger
-shopping-cart-game/
-├── backend/            ← Flask backend for inventory & cart logic
-│   └── app.py
-├── frontend/           ← HTML/CSS/JS frontend
-│   ├── index.html
-│   ├── styles.css
-│   ├── script.js
-│   ├── missions.js
-│   └── images/
-├── item.py             ← OOP Item definition
-├── shopping_cart.py    ← OOP ShoppingCart logic
-├── inventory.py        ← Items + categories
-└── README.md
-```
+## Project structure
 
-###✨ Features
-```bash
-10+ randomized missions
-
-Emoji-enhanced inventory categories
-
-Budget tracking with feedback
-
-Star counter for completed missions
-
-Clean, mobile-friendly UI
-
-🚀 Future Ideas
-Sound effects or animations 🎵
-
-Drag-and-drop cart interface 🧲
-
-Multiple user profiles 🧑‍🤝‍🧑
-
-Difficulty levels (Easy, Medium, Hard) 🎚️
-```
-
-🧠 Educational Goal
-This app introduces children to basic financial literacy in a fun and interactive way — using decision-making, category sorting, and budgeting through playful design.
+- `frontend/`: playable game, styles and artwork.
+- `backend/`: optional Flask API prototype.
+- `inventory.py`, `item.py`, `shopping_cart.py`: Python models from the original implementation.
